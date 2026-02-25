@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SolverLab Pro Trainer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="kicker">Advanced GTO Prep Suite</p>
+        <h1>SolverLab Pro Trainer</h1>
+        <p>
+          Build high-volume drills, inspect position-vs-position opening charts,
+          and export focused training plans like a premium solver companion.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button id="buildPlanBtn" class="btn btn-primary">Build Weekly Plan</button>
+        <button id="exportBtn" class="btn btn-secondary">Export JSON</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Training Profile</h2>
+        <div class="grid profile-grid">
+          <label>
+            Skill focus
+            <select id="skillFocus">
+              <option value="balanced">Balanced Growth</option>
+              <option value="aggression">Aggression Edges</option>
+              <option value="defense">Defensive Stability</option>
+              <option value="endgame">Final Table/ICM</option>
+            </select>
+          </label>
+          <label>
+            Hours per week
+            <input id="hoursPerWeek" type="number" min="2" max="40" value="10" />
+          </label>
+          <label>
+            Game format
+            <select id="gameFormat">
+              <option>Cash 6-Max</option>
+              <option>Cash Heads-Up</option>
+              <option>MTT 9-Handed</option>
+              <option>Spin &amp; Go</option>
+            </select>
+          </label>
+          <label>
+            Drill intensity
+            <input id="intensity" type="range" min="1" max="5" value="3" />
+            <span id="intensityLabel">3 / 5</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Full Drill Library</h2>
+          <p>Filter by spot, difficulty, and objective.</p>
+        </div>
+        <div class="grid filter-grid">
+          <label>
+            Spot
+            <select id="spotFilter"></select>
+          </label>
+          <label>
+            Difficulty
+            <select id="difficultyFilter"></select>
+          </label>
+          <label>
+            Type
+            <select id="typeFilter"></select>
+          </label>
+        </div>
+        <div id="drillList" class="drill-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Range Charts</h2>
+          <p>Use solver-style presets and inspect hand frequencies.</p>
+        </div>
+        <div class="grid range-controls">
+          <label>
+            Scenario
+            <select id="rangeScenario"></select>
+          </label>
+          <label>
+            Hero position
+            <select id="heroPosition"></select>
+          </label>
+          <label>
+            Action node
+            <select id="actionNode"></select>
+          </label>
+        </div>
+        <div class="legend">
+          <span><i class="box raise"></i>Raise</span>
+          <span><i class="box call"></i>Call</span>
+          <span><i class="box mix"></i>Mixed</span>
+          <span><i class="box fold"></i>Fold</span>
+        </div>
+        <div id="matrix" class="matrix"></div>
+      </section>
+
+      <section class="card">
+        <h2>Generated Weekly Schedule</h2>
+        <div id="plan" class="plan"></div>
+      </section>
+    </main>
+
+    <template id="drillTemplate">
+      <article class="drill-item">
+        <div>
+          <h3></h3>
+          <p class="meta"></p>
+          <p class="description"></p>
+        </div>
+        <div class="tags"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
